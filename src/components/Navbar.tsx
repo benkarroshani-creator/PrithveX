@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
 import { 
-  Sparkles, 
   Menu, 
   X, 
   ShieldAlert, 
   User, 
-  Compass,
-  MapPin
+  Compass
 } from 'lucide-react';
 import { UserProfile } from '../types';
 import { BrandLogo } from './BrandLogo';
@@ -18,7 +16,6 @@ interface NavbarProps {
   onOpenAuth: () => void;
   isAdmin: boolean;
   onToggleAdmin: () => void;
-  hasGeminiKey: boolean;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -27,8 +24,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   user,
   onOpenAuth,
   isAdmin,
-  onToggleAdmin,
-  hasGeminiKey
+  onToggleAdmin
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -62,16 +58,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 font-mono">
-              <span className={`w-1.5 h-1.5 rounded-full ${hasGeminiKey ? 'bg-[#19B5A5]' : 'bg-[#E8A84E]'}`} />
-              <span className="text-[#718096] text-[10px] hidden md:inline">Classifier:</span>
-              <span className="text-[#E3E8EF] text-[10px]">
-                {hasGeminiKey ? 'Gemini 3.8 Flash' : 'Rule Engine'}
-              </span>
-            </div>
-
-            <span aria-hidden="true" className="text-[#253247]">|</span>
-
             <button
               onClick={onToggleAdmin}
               className={`flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[10px] font-sans font-semibold transition-colors ${
@@ -124,30 +110,17 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Action Zone */}
           <div className="hidden sm:flex items-center gap-2.5">
-            {/* Map Shortcut button for tablets */}
+            {/* Primary Action Button: Circularity Map */}
             <button
               onClick={() => handleNavClick('map')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-all flex items-center gap-1.5 ${
-                currentTab === 'map'
-                  ? 'bg-[#111C2E] text-white border-[#111C2E]'
-                  : 'bg-white border-[#E3E8EF] text-[#253247] hover:border-[#19B5A5] hover:text-[#19B5A5]'
-              }`}
-            >
-              <Compass className="w-3.5 h-3.5 text-[#19B5A5]" />
-              <span>Circularity Map</span>
-            </button>
-
-            {/* Primary Action Button: Identify Waste */}
-            <button
-              onClick={() => handleNavClick('identify')}
               className={`px-3.5 py-1.5 text-xs font-bold rounded-lg flex items-center gap-1.5 transition-all shadow-sm ${
-                currentTab === 'identify'
+                currentTab === 'map'
                   ? 'bg-[#111C2E] text-white'
                   : 'bg-[#19B5A5] hover:bg-[#138D81] text-white'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Identify Waste</span>
+              <Compass className="w-3.5 h-3.5" />
+              <span>Circularity Map</span>
             </button>
 
             {/* User Account / Auth Trigger */}
@@ -164,16 +137,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex lg:hidden items-center gap-2">
             <button
               onClick={() => handleNavClick('map')}
-              className="p-1.5 rounded-lg bg-[#E7F8F6] text-[#138D81] border border-[#19B5A5]"
+              className="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-[#19B5A5] text-white flex items-center gap-1"
               title="Circularity Map"
             >
-              <Compass className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => handleNavClick('identify')}
-              className="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-[#19B5A5] text-white"
-            >
-              Identify
+              <Compass className="w-3.5 h-3.5" />
+              <span>Map</span>
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

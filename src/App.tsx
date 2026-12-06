@@ -11,7 +11,6 @@ import { ToastContainer, ToastData } from './components/Toast';
 import { AuthModal } from './components/AuthModal';
 
 import { HomePage } from './pages/HomePage';
-import { IdentifyPage } from './pages/IdentifyPage';
 import { WhatToDoPage } from './pages/WhatToDoPage';
 import { RecyclersPage } from './pages/RecyclersPage';
 import { BuyersPage } from './pages/BuyersPage';
@@ -24,7 +23,6 @@ import { AdminPage } from './pages/AdminPage';
 import { AboutPage } from './pages/AboutPage';
 import { CircularityMapPage } from './pages/CircularityMapPage';
 
-import { checkAiHealth } from './services/aiClassifier';
 import { 
   getCommunityPosts, 
   getReports, 
@@ -36,14 +34,13 @@ import {
   subscribeToReports,
 } from './services/storageService';
 import { subscribeToAuth, checkRedirectSignIn, FormattedAuthError } from './services/authService';
-import { ClassificationResult, CommunityPost, ReportIssue, UserProfile, WasteItem } from './types';
+import { CommunityPost, ReportIssue, UserProfile, WasteItem } from './types';
 
 export default function App() {
   const [currentTab, setCurrentTab] = useState<string>('home');
   const [searchParam, setSearchParam] = useState<string>('');
   const [categoryFilterParam, setCategoryFilterParam] = useState<string>('all');
 
-  const [hasGeminiKey, setHasGeminiKey] = useState<boolean>(false);
   const [currentUser, setCurrentUser] = useState<UserProfile>(getUserProfile());
   const [posts, setPosts] = useState<CommunityPost[]>([]);
   const [reports, setReports] = useState<ReportIssue[]>([]);
@@ -52,12 +49,8 @@ export default function App() {
   const [pendingAuthError, setPendingAuthError] = useState<FormattedAuthError | null>(null);
   const [toasts, setToasts] = useState<ToastData[]>([]);
 
-  // Check server health on mount & wire Firebase real-time listeners
+  // Wire Firebase real-time listeners & initial local cache on mount
   useEffect(() => {
-    checkAiHealth().then((health) => {
-      setHasGeminiKey(health.hasGeminiKey);
-    });
-
     // Initial cache values
     setPosts(getCommunityPosts());
     setReports(getReports());
@@ -137,12 +130,6 @@ export default function App() {
     showToast(`Logged "${item.name}" to your diversion dashboard (+0.35kg diverted)!`, 'success');
   };
 
-  const handleLogClassification = (result: ClassificationResult) => {
-    incrementUserStat('itemsIdentified', 1);
-    recordUserActivity(`AI Identified ${result.itemName}`, `Assigned to ${result.binName} (${result.primaryPathway})`);
-    setCurrentUser(getUserProfile());
-  };
-
   const refreshPosts = () => {
     setPosts(getCommunityPosts());
   };
@@ -169,7 +156,6 @@ export default function App() {
             setCurrentTab('home');
           }
         }}
-        hasGeminiKey={hasGeminiKey}
       />
 
       {/* Main Page Content */}
@@ -189,15 +175,6 @@ export default function App() {
             onNavigate={handleNavigate}
             onShowToast={showToast}
             initialCategory={categoryFilterParam !== 'all' ? categoryFilterParam : undefined}
-          />
-        )}
-
-        {currentTab === 'identify' && (
-          <IdentifyPage
-            onNavigate={handleNavigate}
-            onLogClassification={handleLogClassification}
-            hasGeminiKey={hasGeminiKey}
-            onShowToast={showToast}
           />
         )}
 

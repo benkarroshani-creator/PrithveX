@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Coins, Store, Compass, Sparkles } from 'lucide-react';
+import { ShieldCheck, Coins, Store, Compass } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 interface FooterProps {
@@ -18,7 +18,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               Better Waste Decisions. Sustainable Action.
             </p>
             <p className="text-[#718096] text-xs leading-relaxed max-w-md">
-              PrithveX connects the complete Indian circular economy journey: Identify → Classify → Segregate → Reuse/Repair/Donate → Find Verified Recyclers & Buyers → P2P Waste Marketplace → Real Impact Tracking.
+              PrithveX connects the complete Indian circular economy journey: Search → Segregate → Reuse/Repair/Donate → Find Verified Recyclers & Buyers → P2P Waste Marketplace → Real Impact Tracking.
             </p>
             <div className="pt-2 flex items-center gap-2 text-[11px] text-[#E3E8EF] font-medium">
               <ShieldCheck className="w-4 h-4 text-[#19B5A5] shrink-0" />
@@ -36,12 +36,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <button onClick={() => onNavigate('map')} className="hover:text-white transition-colors text-left flex items-center gap-1.5 text-[#19B5A5] font-bold">
                   <Compass className="w-3.5 h-3.5" />
                   <span>Circularity Map</span>
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onNavigate('identify')} className="hover:text-white transition-colors text-left flex items-center gap-1.5">
-                  <Sparkles className="w-3 h-3 text-[#7667E8]" />
-                  <span>AI Waste Identifier</span>
                 </button>
               </li>
               <li>

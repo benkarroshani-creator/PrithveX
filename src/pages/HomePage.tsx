@@ -1,19 +1,13 @@
 import React, { useState } from 'react';
 import { 
-  Sparkles, 
   Search, 
-  MapPin, 
   ArrowRight, 
   CheckCircle2, 
   Coins, 
   Store, 
   Compass, 
   AlertTriangle,
-  Building2,
-  Cpu,
-  Layers,
-  Shield,
-  FileText
+  Layers
 } from 'lucide-react';
 import { WASTE_ITEMS } from '../data/wasteItems';
 import { WasteCard } from '../components/WasteCard';
@@ -70,7 +64,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </span>
                 </h1>
                 <p className="text-[#E3E8EF] text-sm sm:text-base leading-relaxed max-w-xl pt-1">
-                  Identify waste, discover responsible disposal options and connect with recyclers and buyers through one intelligent platform.
+                  Search household waste items, discover responsible disposal options and connect with recyclers and buyers through one intelligent platform.
                 </p>
               </div>
 
@@ -98,19 +92,19 @@ export const HomePage: React.FC<HomePageProps> = ({
               {/* Primary & Secondary Action CTAs */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
-                  onClick={() => onNavigate('identify')}
+                  onClick={() => onNavigate('map')}
                   className="px-5 py-3 bg-[#19B5A5] hover:bg-[#138D81] text-white font-bold rounded-xl text-xs sm:text-sm flex items-center gap-2 transition-all shadow-sm"
                 >
-                  <Sparkles className="w-4 h-4" />
-                  <span>Identify Waste</span>
+                  <Compass className="w-4 h-4" />
+                  <span>Explore Circularity Map</span>
                 </button>
 
                 <button
-                  onClick={() => onNavigate('map')}
+                  onClick={() => onNavigate('search')}
                   className="px-5 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold rounded-xl text-xs sm:text-sm flex items-center gap-2 transition-all shadow-sm"
                 >
-                  <Compass className="w-4 h-4 text-[#19B5A5]" />
-                  <span>Explore Circularity Map</span>
+                  <Search className="w-4 h-4 text-[#19B5A5]" />
+                  <span>Browse Waste Database</span>
                 </button>
 
                 <button
@@ -282,16 +276,16 @@ export const HomePage: React.FC<HomePageProps> = ({
               From Discard to Circular Recovery
             </h2>
             <p className="text-xs sm:text-sm text-[#718096] mt-1.5">
-              PrithveX connects every touchpoint: Identify → Prepare → Donate / Sell → Channelize → Track Environmental Footprint.
+              PrithveX connects every touchpoint: Search & Sort → Prepare → Donate / Sell → Channelize → Track Environmental Footprint.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
             <div className="border-l-2 border-[#111C2E] pl-3.5 space-y-1">
-              <p className="text-[11px] font-bold text-[#111C2E] font-mono">01. IDENTIFY</p>
-              <h3 className="font-bold text-xs text-[#111C2E]">Vision AI Scan</h3>
+              <p className="text-[11px] font-bold text-[#111C2E] font-mono">01. SEARCH & SORT</p>
+              <h3 className="font-bold text-xs text-[#111C2E]">Material Lookup</h3>
               <p className="text-[11px] text-[#718096] leading-relaxed">
-                Detect resin polymer codes, hazardous markers, and bin color coding.
+                Look up resin polymer codes, hazardous markers, and bin color coding.
               </p>
             </div>
 
@@ -350,22 +344,22 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {/* Card 1: Vision AI */}
+          {/* Card 1: Waste Segregation Database */}
           <div 
-            onClick={() => onNavigate('identify')}
+            onClick={() => onNavigate('search')}
             className="p-6 bg-white rounded-2xl border border-[#E3E8EF] hover:border-[#19B5A5] hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
           >
             <div>
               <div className="w-10 h-10 rounded-xl bg-[#F0EEFC] text-[#5B4DE0] flex items-center justify-center mb-4">
-                <Sparkles className="w-5 h-5" />
+                <Layers className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-sm text-[#111C2E]">AI Waste Identifier</h3>
+              <h3 className="font-bold text-sm text-[#111C2E]">Waste Segregation Database</h3>
               <p className="text-xs text-[#718096] mt-1.5 leading-relaxed">
-                Computer-vision analysis detecting resin codes, exact bin color, and safety handling instructions.
+                Search 30+ household waste items with resin codes, exact bin color, and safety handling instructions.
               </p>
             </div>
             <span className="text-xs font-bold text-[#7667E8] mt-4 inline-flex items-center gap-1">
-              Launch Vision AI <ArrowRight className="w-3.5 h-3.5" />
+              Browse Catalog <ArrowRight className="w-3.5 h-3.5" />
             </span>
           </div>
 

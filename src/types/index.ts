@@ -60,27 +60,6 @@ export interface WasteItem {
   imageUrl?: string;
 }
 
-export interface ClassificationResult {
-  itemName: string;
-  category: WasteCategory;
-  categoryLabel: string;
-  confidence: number;
-  explanation: string;
-  disposalMethod: string;
-  primaryPathway: DisposalPathway;
-  binColor: BinColor;
-  binName: string;
-  preparationSteps: string[];
-  reuseOptions: string;
-  recyclingOptions: string;
-  warnings?: string;
-  suggestedNextAction: string;
-  isHazardous: boolean;
-  cpcbRegulation?: string;
-  provider: string;
-  timestamp: string;
-}
-
 export interface Recycler {
   id: string;
   name: string;

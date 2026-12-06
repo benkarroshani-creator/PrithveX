@@ -5,7 +5,7 @@ import {
   Server, 
   Database, 
   ArrowRight,
-  Sparkles
+  Search
 } from 'lucide-react';
 
 interface AboutPageProps {
@@ -96,9 +96,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold">
               <Server className="w-4 h-4" />
             </div>
-            <h3 className="font-semibold text-slate-900 text-xs">2. Classifier Engine</h3>
+            <h3 className="font-semibold text-slate-900 text-xs">2. Circularity & GIS Engine</h3>
             <p className="text-slate-600 leading-relaxed">
-              Node.js Express proxy with Google Gemini 3.8 Flash SDK. Server-side key isolation returning structured JSON schemas, with instant deterministic rule-based local fallback.
+              Structured CPCB SWM 2016 disposal rulebooks paired with Leaflet/OpenStreetMap geospatial matching for recyclers, aggregators, and civic waste hotspots.
             </p>
           </div>
 
@@ -117,15 +117,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       {/* CTA Box */}
       <div className="bg-slate-900 text-white rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <h3 className="font-bold text-sm text-white">Experience the Multimodal Classifier</h3>
-          <p className="text-xs text-slate-400 mt-0.5">Test any household item with the camera or 1-click test presets.</p>
+          <h3 className="font-bold text-sm text-white">Explore Household Disposal Protocols</h3>
+          <p className="text-xs text-slate-400 mt-0.5">Look up 30+ Indian household items with bin rules, preparation steps, and verified buyers.</p>
         </div>
         <button
-          onClick={() => onNavigate('identify')}
+          onClick={() => onNavigate('search')}
           className="px-4 py-2 bg-white text-slate-900 hover:bg-slate-100 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shrink-0"
         >
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Launch AI Classifier</span>
+          <Search className="w-3.5 h-3.5" />
+          <span>Browse Waste Database</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>

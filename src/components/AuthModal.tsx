@@ -216,7 +216,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               {/* Citizen Stats */}
               <div className="grid grid-cols-2 gap-2 text-center pt-1">
                 <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                  <p className="text-lg font-bold text-slate-900 tabular-nums">{currentUser.stats.itemsIdentified}</p>
+                  <p className="text-lg font-bold text-slate-900 tabular-nums">{currentUser.stats.itemsSegregated || currentUser.stats.itemsIdentified || 0}</p>
                   <p className="text-[11px] text-slate-500">Items Segregated</p>
                 </div>
                 <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">

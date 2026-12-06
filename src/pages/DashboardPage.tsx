@@ -1,19 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Award, 
-  Sparkles, 
-  CheckCircle2, 
   ShieldCheck, 
   Clock, 
   ArrowRight,
   Bookmark, 
-  Coins, 
-  Store, 
-  MapPin, 
   ExternalLink, 
   Phone, 
   Compass,
-  Layers
+  Search
 } from 'lucide-react';
 import { UserProfile, CircularityLocation } from '../types';
 import { RECYCLERS } from '../data/recyclers';
@@ -83,11 +78,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             <span>Circularity Map</span>
           </button>
           <button
-            onClick={() => onNavigate('identify')}
+            onClick={() => onNavigate('search')}
             className="px-4 py-2.5 bg-[#7667E8] hover:bg-[#5B4DE0] text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition-colors shadow-sm"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Identify Waste</span>
+            <Search className="w-3.5 h-3.5" />
+            <span>Waste Database</span>
           </button>
           <button
             onClick={onOpenAuth}
@@ -106,7 +101,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               Personal Environmental Balance Sheet
             </h2>
             <p className="text-xs text-[#718096]">
-              Segregated breakdown across AI identification, verified disposal, reuse, donation, and scrap sales
+              Segregated breakdown across verified disposal, reuse, donation, civic reporting, and scrap sales
             </p>
           </div>
           <span className="text-[11px] text-[#19B5A5] font-mono font-semibold">
@@ -117,12 +112,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           <div className="bg-white p-4 rounded-2xl border border-[#E3E8EF] shadow-sm">
             <span className="text-[11px] font-bold text-[#718096] uppercase tracking-wider block">
-              Items Identified
+              Civic Reports
             </span>
             <p className="text-2xl font-extrabold text-[#7667E8] mt-1 tabular-nums">
-              {user.stats.itemsIdentified || 0}
+              {user.stats.reportsSubmitted || 0}
             </p>
-            <p className="text-[11px] text-[#718096] mt-0.5">Vision AI scans</p>
+            <p className="text-[11px] text-[#718096] mt-0.5">Hotspots logged</p>
           </div>
 
           <div className="bg-white p-4 rounded-2xl border border-[#E3E8EF] shadow-sm">
@@ -510,7 +505,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               ))
             ) : (
               <p className="text-xs text-[#718096] text-center py-6">
-                No recent activity logged. Use the "Identify Waste" scanner to begin tracking your diversion history.
+                No recent activity logged. Browse the Waste Database to begin tracking your diversion history.
               </p>
             )}
           </div>
